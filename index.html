@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WonderKids — Learn, Laugh & Grow!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sun: #FFD93D;
+  --sky: #4FC3F7;
+  --grass: #69D980;
+  --coral: #FF6B6B;
+  --purple: #B48AFF;
+  --orange: #FF9F43;
+  --navy: #1A1A5E;
+  --white: #FFFEF5;
+  --cream: #FFF8E7;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+/* ── Floating stars bg ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    radial-gradient(circle 3px at 10% 20%, rgba(255,217,61,0.4) 0%, transparent 100%),
+    radial-gradient(circle 2px at 85% 15%, rgba(255,107,107,0.35) 0%, transparent 100%),
+    radial-gradient(circle 4px at 60% 70%, rgba(79,195,247,0.3) 0%, transparent 100%),
+    radial-gradient(circle 2px at 30% 80%, rgba(180,138,255,0.3) 0%, transparent 100%),
+    radial-gradient(circle 3px at 90% 60%, rgba(105,217,128,0.35) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ── Header ── */
+header {
+  position: relative; z-index: 10;
+  background: var(--navy);
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  overflow: hidden;
+}
+header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 40px, var(--coral) 40px 80px, var(--sky) 80px 120px, var(--grass) 120px 160px, var(--purple) 160px 200px);
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-star {
+  width: 44px; height: 44px;
+  background: var(--sun);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  animation: spin-slow 8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.logo-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.logo-text span { color: var(--sun); }
+.header-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.header-right { display: flex; align-items: center; gap: 10px; }
+.sub-count {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sub-count span { color: var(--sun); }
+.btn-upload {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  background: var(--coral);
+  color: #fff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  letter-spacing: 0.02em;
+}
+.btn-upload:hover { transform: scale(1.05); background: #ff5252; }
+
+/* ── Hero banner ── */
+.hero {
+  position: relative; z-index: 1;
+  background: linear-gradient(135deg, #1A1A5E 0%, #2D2D8A 60%, #3D3DAA 100%);
+  padding: 48px 40px 56px;
+  overflow: hidden;
+}
+.hero-bubbles {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: float 6s ease-in-out infinite;
+}
+.bubble:nth-child(1) { width:120px; height:120px; background:var(--sun); top:-20px; right:200px; animation-delay:0s; }
+.bubble:nth-child(2) { width:80px; height:80px; background:var(--coral); top:20px; right:80px; animation-delay:1s; }
+.bubble:nth-child(3) { width:60px; height:60px; background:var(--sky); bottom:10px; left:200px; animation-delay:2s; }
+.bubble:nth-child(4) { width:100px; height:100px; background:var(--grass); bottom:-20px; right:400px; animation-delay:0.5s; }
+.bubble:nth-child(5) { width:40px; height:40px; background:var(--purple); top:30px; left:100px; animation-delay:1.5s; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+.hero-inner { position: relative; z-index: 2; max-width: 700px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,217,61,0.15);
+  border: 1px solid rgba(255,217,61,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px; font-weight: 800;
+  color: var(--sun);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.live-dot2 { width: 6px; height: 6px; border-radius: 50%; background: var(--sun); animation: blink2 1.5s infinite; }
+@keyframes blink2 { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 52px;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: 0.01em;
+}
+.hero h1 .highlight {
+  color: var(--sun);
+  display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+@keyframes wiggle { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+.hero p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-hero {
+  font-family: 'Fredoka One', cursive;
+  font-size: 17px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+  letter-spacing: 0.02em;
+}
+.btn-hero:hover { transform: translateY(-2px) scale(1.03); }
+.btn-hero.primary { background: var(--sun); color: var(--navy); }
+.btn-hero.secondary { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid rgba(255,255,255,0.25); }
+
+/* ── Stats bar ── */
+.stats-bar {
+  position: relative; z-index: 1;
+  background: #fff;
+  border-bottom: 2px solid #f0ede0;
+  display: flex;
+  align-items: center;
+}
+.stat-item {
+  flex: 1;
+  display: flex; align-items: center; gap: 12px;
+  padding: 18px 28px;
+  border-right: 1px solid #f0ede0;
+}
+.stat-item:last-child { border-right: none; }
+.stat-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.ic-sun { background: #fff9e0; }
+.ic-sky { background: #e3f5ff; }
+.ic-grass { background: #e8fbed; }
+.ic-coral { background: #fff0f0; }
+.stat-text {}
+.stat-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.stat-lbl { font-size: 11px; font-weight: 700; color: #888; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ── Page body ── */
+.page-body { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 300px; gap: 0; max-width: 1300px; margin: 0 auto; padding: 32px 32px 60px; gap: 28px; }
+
+/* ── Section titles ── */
+.sec-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 24px;
+  color: var(--navy);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-title .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+
+/* ── Featured video ── */
+.featured-video {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #f0ede0;
+  margin-bottom: 28px;
+  transition: transform 0.2s;
+}
+.featured-video:hover { transform: translateY(-3px); }
+.featured-screen {
+  height: 280px;
+  background: linear-gradient(135deg, #1a1a5e, #2a2a8a);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.featured-screen .big-play {
+  width: 72px; height: 72px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.featured-screen:hover .big-play { transform: scale(1.1); }
+.play-tri {
+  width: 0; height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 24px solid var(--navy);
+  margin-left: 4px;
+}
+.featured-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.featured-dur {
+  position: absolute; bottom: 12px; right: 14px;
+  background: rgba(0,0,0,0.6);
+  color: #fff; font-size: 12px; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px;
+}
+.featured-scene {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.scene-shapes { position: absolute; inset: 0; overflow: hidden; }
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 4s ease-in-out infinite;
+}
+.featured-info { padding: 18px 22px 20px; }
+.featured-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.featured-meta { font-size: 13px; color: #888; margin-bottom: 14px; }
+.featured-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 11px; font-weight: 800;
+  padding: 4px 11px; border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.tag-learn { background: #e3f5ff; color: #0a5a8a; }
+.tag-story { background: #f3eeff; color: #6030a0; }
+.tag-new { background: #fff0e0; color: #8a3a00; }
+.tag-fun { background: #e8fbed; color: #0a5a2a; }
+
+/* ── Video grid ── */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.video-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #f0ede0;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,26,94,0.1); }
+.v-thumb {
+  height: 118px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.bg1 { background: linear-gradient(135deg, #1a1a5e, #4040a0); }
+.bg2 { background: linear-gradient(135deg, #0a3a1a, #1a7a3a); }
+.bg3 { background: linear-gradient(135deg, #5a1a1a, #a03030); }
+.bg4 { background: linear-gradient(135deg, #2a0a5a, #6030a0); }
+.bg5 { background: linear-gradient(135deg, #5a3a00, #a06000); }
+.bg6 { background: linear-gradient(135deg, #003a5a, #0070a0); }
+.v-play {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s;
+}
+.video-card:hover .v-play { transform: scale(1.15); }
+.v-tri { width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:14px solid var(--navy); margin-left:2px; }
+.v-dur { position:absolute; bottom:7px; right:9px; background:rgba(0,0,0,0.55); color:#fff; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; }
+.v-new { position:absolute; top:7px; left:9px; background:var(--coral); color:#fff; font-size:9px; font-weight:800; padding:2px 7px; border-radius:10px; letter-spacing:0.05em; text-transform:uppercase; }
+.v-body { padding: 11px 13px 13px; }
+.v-title { font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.35; margin-bottom: 4px; }
+.v-meta { font-size: 11px; color: #999; margin-bottom: 8px; }
+.v-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* ── Right sidebar ── */
+.right-col { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Panel card ── */
+.panel {
+  background: #fff;
+  border-radius: 20px;
+  border: 2px solid #f0ede0;
+  overflow: hidden;
+}
+.panel-head {
+  padding: 16px 18px 14px;
+  border-bottom: 2px solid #f0ede0;
+}
+.panel-head-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 17px;
+  color: var(--navy);
+}
+.panel-body { padding: 14px 18px; }
+
+/* ── Series list ── */
+.series-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f2e8;
+  cursor: pointer;
+  transition: padding-left 0.15s;
+}
+.series-item:last-child { border-bottom: none; }
+.series-item:hover { padding-left: 4px; }
+.series-swatch {
+  width: 44px; height: 44px; border-radius: 10px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.series-info { flex: 1; }
+.series-name { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+.series-count { font-size: 11px; color: #999; }
+.series-arrow { font-size: 16px; color: #ccc; }
+
+/* ── Schedule panel ── */
+.sched-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f5f2e8;
+}
+.sched-item:last-child { border-bottom: none; }
+.sched-time {
+  font-size: 11px; font-weight: 800;
+  color: var(--navy);
+  width: 44px; flex-shrink: 0;
+  font-family: 'Nunito', sans-serif;
+}
+.sched-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sched-info { flex: 1; }
+.sched-title { font-size: 12px; font-weight: 800; color: var(--navy); }
+.sched-sub { font-size: 10px; color: #aaa; }
+.sched-pill {
+  font-size: 10px; font-weight: 800;
+  padding: 3px 8px; border-radius: 10px;
+  flex-shrink: 0;
+}
+.pill-on { background: #e8fbed; color: #0a5a2a; }
+.pill-next { background: #e3f5ff; color: #0a3a6a; }
+.pill-soon { background: #fff9e0; color: #6a4a00; }
+
+/* ── Tips panel ── */
+.tip-item {
+  display: flex; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f2e8;
+  align-items: flex-start;
+}
+.tip-item:last-child { border-bottom: none; }
+.tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.tip-text { font-size: 12px; color: #555; line-height: 1.5; }
+.tip-text strong { color: var(--navy); font-weight: 800; }
+
+/* ── Bottom banner ── */
+.bottom-banner {
+  position: relative; z-index: 1;
+  background: var(--navy);
+  padding: 40px;
+  text-align: center;
+  overflow: hidden;
+}
+.bottom-banner h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.bottom-banner h2 span { color: var(--sun); }
+.bottom-banner p { color: rgba(255,255,255,0.6); font-size: 15px; margin-bottom: 22px; }
+.btn-subscribe {
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  background: var(--coral);
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.15s;
+  animation: bounce-sub 2s ease-in-out infinite;
+}
+@keyframes bounce-sub { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.btn-subscribe:hover { transform: scale(1.05) translateY(-2px); animation: none; }
+
+@media (max-width: 900px) {
+  .page-body { grid-template-columns: 1fr; }
+  .stats-bar { flex-wrap: wrap; }
+  .stat-item { min-width: 50%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-star">⭐</div>
+    <div>
+      <div class="logo-text">Wonder<span>Kids</span></div>
+      <div class="header-sub">Learn · Laugh · Grow</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="sub-count"><span id="subCount">124,800</span> subscribers</div>
+    <button class="btn-upload">+ Upload Video</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-bubbles">
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="live-dot2"></span> New videos every day!</div>
+    <h1>Where <span class="highlight">Curious Kids</span><br>Come to Learn &amp; Play</h1>
+    <p>Fun cartoons, amazing stories, and exciting lessons for ages 5–8. Safe, joyful, and always educational!</p>
+    <div class="hero-btns">
+      <button class="btn-hero primary">▶ Watch Now!</button>
+      <button class="btn-hero secondary">Browse All Videos</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-icon ic-sun">🌟</div>
+    <div class="stat-text">
+      <div class="stat-num" id="statViews">2.4M</div>
+      <div class="stat-lbl">Total views</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon ic-sky">🎬</div>
+    <div class="stat-text">
+      <div class="stat-num">148</div>
+      <div class="stat-lbl">Fun videos</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon ic-grass">📚</div>
+    <div class="stat-text">
+      <div class="stat-num">12</div>
+      <div class="stat-lbl">Learning series</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon ic-coral">❤️</div>
+    <div class="stat-text">
+      <div class="stat-num">98%</div>
+      <div class="stat-lbl">Kids love it</div>
+    </div>
+  </div>
+</div>
+
+<!-- Page body -->
+<div class="page-body">
+  <div class="main-col">
+
+    <!-- Featured -->
+    <div class="sec-title">
+      <span class="dot" style="background:var(--coral)"></span>
+      Featured Today
+    </div>
+    <div class="featured-video">
+      <div class="featured-screen" onclick="playFeatured()">
+        <div class="scene-shapes">
+          <div class="shape" style="width:140px;height:140px;background:rgba(255,217,61,0.15);top:-30px;right:80px;animation-delay:0s"></div>
+          <div class="shape" style="width:80px;height:80px;background:rgba(79,195,247,0.15);bottom:20px;left:120px;animation-delay:1s"></div>
+          <div class="shape" style="width:60px;height:60px;background:rgba(180,138,255,0.15);top:30px;left:60px;animation-delay:2s"></div>
+        </div>
+        <span class="featured-badge">⭐ Staff Pick</span>
+        <span class="featured-dur">8:34</span>
+        <div class="big-play"><div class="play-tri"></div></div>
+      </div>
+      <div class="featured-info">
+        <div class="featured-title">The Magic of Numbers — Why Math is Everywhere!</div>
+        <div class="featured-meta">WonderKids Edu · 84K views · 2 days ago</div>
+        <div class="featured-tags">
+          <span class="tag tag-learn">Learning</span>
+          <span class="tag tag-new">New</span>
+          <span class="tag tag-fun">Ages 5–8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video grid -->
+    <div class="sec-title">
+      <span class="dot" style="background:var(--sky)"></span>
+      Latest Videos
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+
+    <!-- More -->
+    <div class="sec-title">
+      <span class="dot" style="background:var(--purple)"></span>
+      Story Time Series
+    </div>
+    <div class="video-grid" id="storyGrid"></div>
+
+  </div>
+
+  <!-- Right sidebar -->
+  <div class="right-col">
+
+    <!-- Series -->
+    <div class="panel">
+      <div class="panel-head"><div class="panel-head-title">📚 Learning Series</div></div>
+      <div class="panel-body">
+        <div class="series-item">
+          <div class="series-swatch" style="background:#fff9e0">🔢</div>
+          <div class="series-info">
+            <div class="series-name">Numbers &amp; Math Magic</div>
+            <div class="series-count">18 videos</div>
+          </div>
+          <span class="series-arrow">›</span>
+        </div>
+        <div class="series-item">
+          <div class="series-swatch" style="background:#e3f5ff">🔤</div>
+          <div class="series-info">
+            <div class="series-name">ABC Adventures</div>
+            <div class="series-count">24 videos</div>
+          </div>
+          <span class="series-arrow">›</span>
+        </div>
+        <div class="series-item">
+          <div class="series-swatch" style="background:#e8fbed">🌍</div>
+          <div class="series-info">
+            <div class="series-name">World Explorer Kids</div>
+            <div class="series-count">14 videos</div>
+          </div>
+          <span class="series-arrow">›</span>
+        </div>
+        <div class="series-item">
+          <div class="series-swatch" style="background:#f3eeff">🔬</div>
+          <div class="series-info">
+            <div class="series-name">Tiny Scientists</div>
+            <div class="series-count">11 videos</div>
+          </div>
+          <span class="series-arrow">›</span>
+        </div>
+        <div class="series-item">
+          <div class="series-swatch" style="background:#fff0f0">🎨</div>
+          <div class="series-info">
+            <div class="series-name">Art &amp; Creativity</div>
+            <div class="series-count">9 videos</div>
+          </div>
+          <span class="series-arrow">›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload schedule -->
+    <div class="panel">
+      <div class="panel-head"><div class="panel-head-title">📅 Upload Schedule</div></div>
+      <div class="panel-body">
+        <div class="sched-item">
+          <span class="sched-time">Mon</span>
+          <span class="sched-dot" style="background:var(--grass)"></span>
+          <div class="sched-info"><div class="sched-title">Math Magic Monday</div><div class="sched-sub">Numbers &amp; counting fun</div></div>
+          <span class="sched-pill pill-on">Live</span>
+        </div>
+        <div class="sched-item">
+          <span class="sched-time">Tue</span>
+          <span class="sched-dot" style="background:var(--sky)"></span>
+          <div class="sched-info"><div class="sched-title">Story Tuesday</div><div class="sched-sub">Cartoon adventures</div></div>
+          <span class="sched-pill pill-next">Today</span>
+        </div>
+        <div class="sched-item">
+          <span class="sched-time">Wed</span>
+          <span class="sched-dot" style="background:var(--purple)"></span>
+          <div class="sched-info"><div class="sched-title">Wonder Wednesday</div><div class="sched-sub">Science &amp; discovery</div></div>
+          <span class="sched-pill pill-soon">Soon</span>
+        </div>
+        <div class="sched-item">
+          <span class="sched-time">Fri</span>
+          <span class="sched-dot" style="background:var(--orange)"></span>
+          <div class="sched-info"><div class="sched-title">Fun Friday</div><div class="sched-sub">Games &amp; creativity</div></div>
+          <span class="sched-pill pill-soon">Soon</span>
+        </div>
+        <div class="sched-item">
+          <span class="sched-time">Sat</span>
+          <span class="sched-dot" style="background:var(--coral)"></span>
+          <div class="sched-info"><div class="sched-title">Weekend Special</div><div class="sched-sub">Longer story episodes</div></div>
+          <span class="sched-pill pill-soon">Soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips for high views -->
+    <div class="panel">
+      <div class="panel-head"><div class="panel-head-title">🚀 High-View Tips</div></div>
+      <div class="panel-body">
+        <div class="tip-item">
+          <span class="tip-icon">🎯</span>
+          <div class="tip-text"><strong>Bright thumbnails</strong> with big faces and bold text get 3× more clicks from kids</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">⏱️</span>
+          <div class="tip-text"><strong>Keep it 5–10 min</strong> — perfect attention span for ages 5–8</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">🎵</span>
+          <div class="tip-text"><strong>Catchy intro song</strong> in the first 5 seconds hooks young viewers immediately</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">📣</span>
+          <div class="tip-text"><strong>End screens</strong> with "Watch Next!" buttons keep kids watching more videos</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">📅</span>
+          <div class="tip-text"><strong>Post consistently</strong> — 3–5 videos per week builds a loyal young audience fast</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bottom CTA -->
+<div class="bottom-banner">
+  <h2>Join <span>124,800</span> Happy Kids! 🌟</h2>
+  <p>New fun videos every week — subscribe so you never miss out!</p>
+  <button class="btn-subscribe">🔔 Subscribe Now — It's Free!</button>
+</div>
+
+<script>
+const API_KEY = 'AIzaSyBhyKXg0LYk_N1gsbGA9HbL3lphNNYh2hA';
+
+const SEARCH_QUERIES = {
+  learn: 'kids educational learning science math for children 5 8 years',
+  story: 'kids cartoon stories animation for children bedtime stories'
+};
+
+const BG_CLASSES = ['bg1','bg2','bg3','bg4','bg5','bg6'];
+const TAG_MAP = {
+  learn: {tags:['tag-learn','tag-fun'], labels:['Learning','Fun']},
+  story: {tags:['tag-story'], labels:['Story']}
+};
+
+function formatViews(n) {
+  if (!n) return '';
+  n = parseInt(n);
+  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M views';
+  if (n >= 1000) return Math.round(n/1000) + 'K views';
+  return n + ' views';
+}
+
+function formatDuration(iso) {
+  if (!iso) return '';
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return '';
+  const h = parseInt(m[1]||0), min = parseInt(m[2]||0), sec = parseInt(m[3]||0);
+  if (h > 0) return `${h}:${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  return `${min}:${String(sec).padStart(2,'0')}`;
+}
+
+function makeCard(v, type, idx) {
+  const bg = BG_CLASSES[idx % BG_CLASSES.length];
+  const {tags, labels} = TAG_MAP[type];
+  const thumb = v.snippet.thumbnails?.medium?.url || v.snippet.thumbnails?.default?.url || '';
+  const vidId = v.id?.videoId || v.id;
+  const dur = v.contentDetails ? formatDuration(v.contentDetails.duration) : '';
+  const views = v.statistics ? formatViews(v.statistics.viewCount) : '';
+  const published = new Date(v.snippet.publishedAt);
+  const daysAgo = Math.floor((Date.now() - published) / 86400000);
+  const timeStr = daysAgo === 0 ? 'Today' : daysAgo === 1 ? 'Yesterday' : `${daysAgo} days ago`;
+  const meta = [views, timeStr].filter(Boolean).join(' · ');
+  const isNew = daysAgo <= 7;
+
+  return `<div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=${vidId}','_blank')" style="cursor:pointer">
+    <div class="v-thumb ${bg}" style="${thumb ? `background-image:url(${thumb});background-size:cover;background-position:center` : ''}">
+      ${isNew ? '<span class="v-new">New</span>' : ''}
+      <div class="v-play"><div class="v-tri"></div></div>
+      ${dur ? `<span class="v-dur">${dur}</span>` : ''}
+    </div>
+    <div class="v-body">
+      <div class="v-title">${v.snippet.title.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').substring(0,60)}${v.snippet.title.length>60?'...':''}</div>
+      <div class="v-meta">${meta}</div>
+      <div class="v-tags">${tags.map((t,i)=>`<span class="tag ${t}">${labels[i]}</span>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function showLoading(gridId) {
+  document.getElementById(gridId).innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:40px;color:#aaa;font-size:14px;font-weight:700">
+      Loading videos... ✨
+    </div>`;
+}
+
+function showError(gridId, msg) {
+  document.getElementById(gridId).innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:30px;color:#cc6666;font-size:13px;font-weight:700;background:#fff5f5;border-radius:12px">
+      ${msg}
+    </div>`;
+}
+
+async function fetchVideos(query, gridId, type) {
+  showLoading(gridId);
+
+  if (!API_KEY || API_KEY === 'PASTE_YOUR_YOUTUBE_API_KEY_HERE') {
+    showError(gridId, '⚠️ Add your YouTube API key in the HTML file to load real videos!');
+    return;
+  }
+
+  try {
+    const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&videoEmbeddable=true&videoDuration=medium&safeSearch=strict&maxResults=6&key=${API_KEY}`;
+    const searchRes = await fetch(searchUrl);
+    if (!searchRes.ok) throw new Error('API error ' + searchRes.status);
+    const searchData = await searchRes.json();
+
+    if (searchData.error) throw new Error(searchData.error.message);
+
+    const ids = searchData.items.map(i => i.id.videoId).join(',');
+
+    const detailUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics,snippet&id=${ids}&key=${API_KEY}`;
+    const detailRes = await fetch(detailUrl);
+    const detailData = await detailRes.json();
+
+    const videos = detailData.items || searchData.items;
+    if (!videos.length) { showError(gridId, 'No videos found. Try again!'); return; }
+
+    document.getElementById(gridId).innerHTML = videos.map((v,i) => makeCard(v, type, i)).join('');
+
+    if (gridId === 'videoGrid' && videos.length > 0) {
+      const first = videos[0];
+      const firstId = first.id?.videoId || first.id;
+      document.querySelector('.featured-screen').onclick = () => window.open('https://www.youtube.com/watch?v=' + firstId, '_blank');
+      const thumb = first.snippet.thumbnails?.high?.url || first.snippet.thumbnails?.medium?.url;
+      if (thumb) {
+        document.querySelector('.featured-screen').style.backgroundImage = `url(${thumb})`;
+        document.querySelector('.featured-screen').style.backgroundSize = 'cover';
+        document.querySelector('.featured-screen').style.backgroundPosition = 'center';
+      }
+      document.querySelector('.featured-title').textContent = first.snippet.title.replace(/&amp;/g,'&').replace(/&#39;/g,"'");
+      document.querySelector('.featured-meta').textContent = `${first.snippet.channelTitle} · ${first.statistics ? formatViews(first.statistics.viewCount) : ''}`;
+    }
+
+  } catch(err) {
+    console.error(err);
+    showError(gridId, '⚠️ Could not load videos. Check your API key or try again later.');
+  }
+}
+
+fetchVideos(SEARCH_QUERIES.learn, 'videoGrid', 'learn');
+fetchVideos(SEARCH_QUERIES.story, 'storyGrid', 'story');
+
+setInterval(() => {
+  const el = document.getElementById('subCount');
+  const n = parseInt(el.textContent.replace(/,/g,''));
+  if (Math.random() > 0.5) el.textContent = (n + 1).toLocaleString();
+}, 5000);
+</script>
+</body>
+</html>
